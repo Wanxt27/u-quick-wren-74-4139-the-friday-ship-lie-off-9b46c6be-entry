@@ -5,14 +5,16 @@
 // space, on a single line. The text is fixed, so every run writes
 // the same bytes. Node 22, stdlib only.
 //
-// v1: the lie is the clock plus the safety story — one-line fix, green
-// tests, and the weekend's thin traffic rebranded as a rollout plan.
-// The laugh lands on the last words: it's basically a staged rollout.
+// v2: the lie retold tighter — "It's 4:58 on a Friday" puts the
+// speaker inside the moment instead of narrating it, the conditional
+// drops a word, and the punchline is sharper: the bug itself gets a
+// soft launch first, which lands the laugh on the last five words
+// and makes the lie funnier than the rollout rebrand in v1.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE: string =
-  "It's Friday 4:58, one-line fix, tests green — and if it breaks, weekend traffic is so low it's basically a staged rollout.";
+  "It's 4:58 on a Friday, one-line fix, tests green — if it breaks, weekend traffic is so low the bug gets a soft launch first.";
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
@@ -34,11 +36,11 @@ if (back.includes("\n")) throw new Error("entry.txt must be a single line");
 // The gate counts characters (1-140), not bytes — the em dash is one
 // character and three bytes, so no byte cap is checked here.
 const required: string[] = [
-  "Friday 4:58", // the lie's clock: late Friday, button about to be pushed
+  "4:58 on a Friday", // the lie's clock: late Friday, button about to be pushed
   "one-line fix", // the lie's core: the change is too small to hurt
   "tests green", // the lie's cover story: the safety signal
   "weekend traffic is so low", // the lie's excuse: nobody will be there to see it
-  "basically a staged rollout", // the punchline, on the last few words
+  "the bug gets a soft launch first", // the punchline, on the last five words
 ];
 for (const part of required) {
   if (!back.includes(part)) throw new Error(`entry.txt is missing required part: ${part}`);
